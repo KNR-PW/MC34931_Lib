@@ -29,7 +29,9 @@ extern Motor_Config_t Motor2;
 extern Motor_Config_t Motor3;
 
 // Funkcje
-void Motor_Init_Structs(void); // Mapowanie pinów (wywołaj raz)
+void Motor_Init(
+    Motor_Config_t *motor, TIM_HandleTypeDef *htim, uint32_t ch1, uint32_t ch2, GPIO_TypeDef *D1_Port, uint16_t D1_Pin, GPIO_TypeDef *E2_Port, uint16_t E2_Pin
+);
 void Motor_Init_Hardware(Motor_Config_t *motor); // Odpalenie sprzętu
 void Motor_SetSpeed(Motor_Config_t *motor, Motor_Dir_t dir, uint8_t speed_percent);
 void Motor_Stop(Motor_Config_t *motor);

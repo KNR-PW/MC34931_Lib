@@ -1,41 +1,22 @@
 #include "MC34931.h"
 
-// Zakładam, że timery są zadeklarowane w main.c przez CubeMX
-extern TIM_HandleTypeDef htim2;
-extern TIM_HandleTypeDef htim3;
-
-Motor_Config_t Motor1;
-Motor_Config_t Motor2;
-Motor_Config_t Motor3;
-
-// 1. Przypisanie pinów i timerów do struktur (zgodnie z Twoim schematem)
-void Motor_Init_Structs(void) {
-    // --- SILNIK 1 ---
-    Motor1.htim = &htim2;
-    Motor1.channel_IN1 = TIM_CHANNEL_2; // PA1
-    Motor1.channel_IN2 = TIM_CHANNEL_1; // PA0
-    Motor1.D1_Port = GPIOC;
-    Motor1.D1_Pin = GPIO_PIN_2;         // M1_D1
-    Motor1.E2_Port = GPIOC;
-    Motor1.E2_Pin = GPIO_PIN_3;         // M1_E2
-
-    // --- SILNIK 2 ---
-    Motor2.htim = &htim3;
-    Motor2.channel_IN1 = TIM_CHANNEL_2; // PA7
-    Motor2.channel_IN2 = TIM_CHANNEL_1; // PA6
-    Motor2.D1_Port = GPIOA;
-    Motor2.D1_Pin = GPIO_PIN_3;         // M2_D1
-    Motor2.E2_Port = GPIOB;
-    Motor2.E2_Pin = GPIO_PIN_11;        // M2_E2 (zgodnie z obrazkiem)
-
-    // --- SILNIK 3 ---
-    Motor3.htim = &htim3;
-    Motor3.channel_IN1 = TIM_CHANNEL_4; // PB1
-    Motor3.channel_IN2 = TIM_CHANNEL_3; // PB0
-    Motor3.D1_Port = GPIOB;
-    Motor3.D1_Pin = GPIO_PIN_2;         // M3_D1
-    Motor3.E2_Port = GPIOB;
-    Motor3.E2_Pin = GPIO_PIN_10;        // M3_E2
+void Motor_Init(
+    Motor_Config_t *motor,
+    TIM_HandleTypeDef *htim,
+    uint32_t ch1,
+    uint32_t ch2,
+    GPIO_TypeDef *D1_Port,
+    uint16_t D1_Pin,
+    GPIO_TypeDef *E2_Port,
+    uint16_t E2_Pin
+){
+    motor->htim = htim;
+    motor->channel_IN1 = ch1;
+    motor->chanel_IN2 = ch2;
+    motor->D1_Port = D1_Port;
+    motor->D1_Pin = D1_Pin;
+    motor->E2_Port = E2_Port;
+    motor->E2_Pin = E2_Pin;
 }
 
 // 2. Inicjalizacja sprzętowa (start PWM, ustawienie pinów Enable/Disable)
